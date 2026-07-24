@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Search - Acestore</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f2f4f6",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#d3e4fe",
+                        "surface-dim": "#d8dadc",
+                        "secondary-container": "#dae2fd",
+                        "secondary-fixed": "#dae2fd",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#eeefff",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-secondary-container": "#5c647a",
+                        "outline-variant": "#c3c6d7",
+                        "inverse-surface": "#2d3133",
+                        "outline": "#737686",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-container": "#eceef0",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "background": "#f7f9fb",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "error": "#ba1a1a",
+                        "surface": "#f7f9fb",
+                        "inverse-primary": "#b4c5ff",
+                        "tertiary-container": "#5e6e85",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "surface-tint": "#0053db",
+                        "on-surface-variant": "#434655",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "primary-container": "#2563eb",
+                        "on-primary-fixed": "#00174b",
+                        "on-tertiary-container": "#e9f0ff",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e6e8ea",
+                        "tertiary": "#46566c",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#131b2e",
+                        "secondary": "#565e74",
+                        "on-error-container": "#93000a",
+                        "primary": "#004ac6",
+                        "surface-variant": "#e0e3e5",
+                        "on-surface": "#191c1e",
+                        "on-background": "#191c1e",
+                        "surface-container-highest": "#e0e3e5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "margin-mobile": "20px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "gutter": "16px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Hanken Grotesk"],
+                        "body-sm": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "title-sm": ["Hanken Grotesk"],
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "label-caps": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "display-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Hanken Grotesk', sans-serif;
+            background-color: #f7f9fb;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .search-bar-focus:focus-within {
+            box-shadow: 0 0 0 2px #004ac6;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface shadow-sm h-16 flex justify-between items-center px-margin-mobile py-sm">
+<h1 class="font-headline-md text-headline-md-mobile text-primary">Acestore</h1>
+<div class="flex items-center gap-md">
+<div class="p-2 rounded-full hover:bg-surface-container-high transition-colors active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-primary" data-icon="search">search</span>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3fzx5hhseNZW_W01DnbPQix7fD2HsbdYMb80-GhZh0JaTQ6_ppzcZo5S7rE09hprwCPtM-fWatRMy_XSDpKdyEfW2F2Onncrwk3pFg9RRsXFacP_w0igs5OZ3nWvfXXPO2dRy81Di6eSWJDtavfXndVEJX9wZ5_J62l50Ee24n0qxayeom-i3-LswgfaG4y1mhQeCrSnPB9hcgcz-MTKJOcZvBpLg44X0YJhJEC9iW-JpEYBhHxMKIqYtKq_ib6e8nGBMWRrffFJt"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-24 min-h-screen">
+<!-- Active Search Input -->
+<section class="px-margin-mobile mb-lg">
+<div class="relative flex items-center bg-surface-container rounded-full px-md py-sm search-bar-focus transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full font-body-md text-on-surface p-0" placeholder="Search apps &amp; games" type="text" value="social media"/>
+<button class="p-1 rounded-full hover:bg-surface-container-highest transition-colors active:scale-90" id="clear-search">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="close">close</span>
+</button>
+</div>
+</section>
+<!-- Trending Searches -->
+<section class="mb-xl">
+<h2 class="px-margin-mobile font-title-sm text-title-sm mb-md text-on-surface-variant uppercase tracking-wider">Trending Searches</h2>
+<div class="flex overflow-x-auto hide-scrollbar px-margin-mobile gap-sm">
+<button class="flex-none bg-surface-container-high text-on-surface px-md py-sm rounded-full font-label-caps text-label-caps hover:bg-surface-container-highest transition-colors">TikTok</button>
+<button class="flex-none bg-surface-container-high text-on-surface px-md py-sm rounded-full font-label-caps text-label-caps hover:bg-surface-container-highest transition-colors">AI Photo Editor</button>
+<button class="flex-none bg-surface-container-high text-on-surface px-md py-sm rounded-full font-label-caps text-label-caps hover:bg-surface-container-highest transition-colors">Offline Games</button>
+<button class="flex-none bg-surface-container-high text-on-surface px-md py-sm rounded-full font-label-caps text-label-caps hover:bg-surface-container-highest transition-colors">Meditation</button>
+<button class="flex-none bg-surface-container-high text-on-surface px-md py-sm rounded-full font-label-caps text-label-caps hover:bg-surface-container-highest transition-colors">Fitness Tracker</button>
+</div>
+</section>
+<!-- Search Results List -->
+<section class="px-margin-mobile">
+<div class="flex justify-between items-center mb-md">
+<span class="font-body-sm text-on-surface-variant italic">Showing results for "social media"</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer" data-icon="tune">tune</span>
+</div>
+<div class="space-y-gutter">
+<!-- App Result 1 -->
+<div class="flex gap-md items-start p-xs rounded-xl hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="w-16 h-16 rounded-2xl overflow-hidden shadow-sm flex-none">
+<img class="w-full h-full object-cover" data-alt="A sleek, modern app icon featuring abstract social connections with vibrant gradients of blue and purple. The lighting is soft and professional, echoing a premium corporate tech aesthetic against a clean white studio background. The overall mood is connected and energetic, designed for a modern mobile platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOw9ZpMRNfw_r9_lW3JUts17GfqxGpX6Ck6KDqKG9xT_lwNdlVpCz71nw3ZhSoV6ZM9nZg-eSK_zePPXOEfo4XaMGipwnAPEhUdrrxxime-zuAbPWsRQnaPx1OtHnp8ReNZ3YLUezEPC6WzoON0qzAAasrN6MOsorGAknr4nVSeH6mYxuq64VfSQnX6rluEm1i2lMwxtxFuNSgyEd9MKiCdo8sYpkpqY1-zzDNLrSr0lz2vGeNLY7S53qkR5XYQ_uUqimDBViqtm-X"/>
+</div>
+<div class="flex-grow min-w-0 border-b border-outline-variant pb-md">
+<div class="flex justify-between items-start">
+<div class="min-w-0 pr-sm">
+<h3 class="font-headline-md text-on-surface truncate">Verve Social</h3>
+<p class="text-on-surface-variant font-body-sm truncate">Connect through meaningful moments and stories.</p>
+<div class="flex items-center mt-xs gap-xs">
+<span class="font-label-caps text-label-caps text-on-surface">4.8</span>
+<span class="material-symbols-outlined text-[14px] text-primary" data-icon="star" data-weight="fill">star</span>
+<span class="text-[10px] text-on-surface-variant">• 12MB</span>
+</div>
+</div>
+<button class="bg-primary-container text-on-primary-container px-4 py-1.5 rounded-full font-label-caps text-label-caps active:scale-90 transition-transform">
+                                INSTALL
+                            </button>
+</div>
+</div>
+</div>
+<!-- App Result 2 -->
+<div class="flex gap-md items-start p-xs rounded-xl hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="w-16 h-16 rounded-2xl overflow-hidden shadow-sm flex-none">
+<img class="w-full h-full object-cover" data-alt="A high-contrast digital app icon for a messaging platform. Bold teal and deep navy color scheme with sharp, clean lines representing chat bubbles. The visual style is minimalist and high-utility, set in a bright, modern light-mode environment with subtle ambient occlusion. Professional and secure atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGoqqFhteVz-LAoAETnSEbxhbjYWRxJEdAQaDrUXzZu-MQpudq1O2XfRwOP47yjNMK_-CmweFNHUa8ZaDx5DoMNHmbNMGMymnRwwtKm0DYA3HfcNNvwIvYzBnN7QKCpibmyUn_rVrBLqpDEqdgqBHcDZ8CgMn8rq2RjqSvetP_ZFrJAMD-rMqfUgHyqfLwRgBGQANQnfdvmOa8vqYNisBFdApScc2Vc9y_WGDzYYjAoBHwLu75InEgGWEAKPsKjmcla7FBfu8YOFvh"/>
+</div>
+<div class="flex-grow min-w-0 border-b border-outline-variant pb-md">
+<div class="flex justify-between items-start">
+<div class="min-w-0 pr-sm">
+<h3 class="font-headline-md text-on-surface truncate">ChatSphere</h3>
+<p class="text-on-surface-variant font-body-sm truncate">Privacy-first secure global messaging.</p>
+<div class="flex items-center mt-xs gap-xs">
+<span class="font-label-caps text-label-caps text-on-surface">4.5</span>
+<span class="material-symbols-outlined text-[14px] text-primary" data-icon="star" data-weight="fill">star</span>
+<span class="text-[10px] text-on-surface-variant">• 45MB</span>
+</div>
+</div>
+<button class="bg-primary-container text-on-primary-container px-4 py-1.5 rounded-full font-label-caps text-label-caps active:scale-90 transition-transform">
+                                INSTALL
+                            </button>
+</div>
+</div>
+</div>
+<!-- App Result 3 -->
+<div class="flex gap-md items-start p-xs rounded-xl hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="w-16 h-16 rounded-2xl overflow-hidden shadow-sm flex-none">
+<img class="w-full h-full object-cover" data-alt="Modern creative portfolio app icon featuring a stylized lens or prism in bright orange and warm amber tones. The lighting is sunny and optimistic, reflecting a platform for visual creators and influencers. The background is a crisp, clean white typical of high-end app stores. Professional and inspiring visual design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQoS3NXWB3oHxhNN-kGIAXzwigL6i-WR3zZExXpQvZBFOil_zbyaKT8R_ZRlm-taKdJup17pigq_OD6L-Cxf_FaJVKPZF0Nchg_sJ3OKgYgonQNPzsxFgsrpNvXiHxkIqA6zSNtInP8f3H3kfPsqlEe5ZpbF3UKSGCyQOkIfNd5ayOd5ddCpRjhM2ablZTk9JYWlwFw9jzy9ffRN5TeGa9bGLixO2kh115SGaU5Dw7shjvPwqinWIR_qh--inDeO6oaZDGRuCxMiVj"/>
+</div>
+<div class="flex-grow min-w-0 border-b border-outline-variant pb-md">
+<div class="flex justify-between items-start">
+<div class="min-w-0 pr-sm">
+<h3 class="font-headline-md text-on-surface truncate">Visualist</h3>
+<p class="text-on-surface-variant font-body-sm truncate">The future of image-based microblogging.</p>
+<div class="flex items-center mt-xs gap-xs">
+<span class="font-label-caps text-label-caps text-on-surface">4.2</span>
+<span class="material-symbols-outlined text-[14px] text-primary" data-icon="star" data-weight="fill">star</span>
+<span class="text-[10px] text-on-surface-variant">• 28MB</span>
+</div>
+</div>
+<button class="bg-primary-container text-on-primary-container px-4 py-1.5 rounded-full font-label-caps text-label-caps active:scale-90 transition-transform">
+                                INSTALL
+                            </button>
+</div>
+</div>
+</div>
+<!-- App Result 4 -->
+<div class="flex gap-md items-start p-xs rounded-xl hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="w-16 h-16 rounded-2xl overflow-hidden shadow-sm flex-none">
+<img class="w-full h-full object-cover" data-alt="A refined business-oriented social media app icon using shades of royal blue and silver. The design is geometric and stable, suggesting professional networking and career growth. Soft directional lighting from the upper left creates a subtle 3D effect. The aesthetic is clean, corporate, and trustworthy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiVLSaoY3Zh-JnvmTvifSa6Zz2fPLqDEEXYrzYkCAO_XJeBq0Hg60JwFlpS7vDG6fw5lSBDUPhkQh2_bqNGa4e6D3XhCKJjlUFMmxUOfrPhVxzuI6BEINLZ4NPIG0XACm0BRR85HCCeXoTPJSue_sVzLLRq7lHXF7LMYaGhsw2w7P7wBYZ9X6IZkc-lpDHpMZtry5J4dlCBRcit4DrJ7MkzS2JBDImmk0jba0g9gTVuKUCg0_NwyjM_W6R5HaHwjoB5B1U8_PHC1jL"/>
+</div>
+<div class="flex-grow min-w-0 border-b border-outline-variant pb-md">
+<div class="flex justify-between items-start">
+<div class="min-w-0 pr-sm">
+<h3 class="font-headline-md text-on-surface truncate">LinkBase Pro</h3>
+<p class="text-on-surface-variant font-body-sm truncate">Build your professional network globally.</p>
+<div class="flex items-center mt-xs gap-xs">
+<span class="font-label-caps text-label-caps text-on-surface">4.9</span>
+<span class="material-symbols-outlined text-[14px] text-primary" data-icon="star" data-weight="fill">star</span>
+<span class="text-[10px] text-on-surface-variant">• 33MB</span>
+</div>
+</div>
+<button class="bg-primary-container text-on-primary-container px-4 py-1.5 rounded-full font-label-caps text-label-caps active:scale-90 transition-transform">
+                                INSTALL
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Suggested Section (Bento Style) -->
+<section class="mt-xl px-margin-mobile">
+<h2 class="font-title-sm text-title-sm mb-md text-on-surface-variant uppercase tracking-wider">You Might Also Like</h2>
+<div class="grid grid-cols-2 gap-md">
+<div class="bg-surface-container-low p-md rounded-2xl flex flex-col justify-between h-40 group cursor-pointer">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="auto_awesome">auto_awesome</span>
+<div>
+<h4 class="font-title-sm text-on-surface">Creative Tools</h4>
+<p class="text-on-surface-variant font-body-sm">Boost your feed</p>
+</div>
+</div>
+<div class="bg-secondary-container p-md rounded-2xl flex flex-col justify-between h-40 group cursor-pointer">
+<span class="material-symbols-outlined text-on-secondary-container text-3xl" data-icon="shield">shield</span>
+<div>
+<h4 class="font-title-sm text-on-secondary-container">Privacy Hub</h4>
+<p class="text-on-secondary-container opacity-80 font-body-sm">Stay secure</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface border-t border-outline-variant shadow-lg h-20 px-2 pb-safe flex justify-around items-center">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-highest transition-all active:scale-90 duration-150 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-highest transition-all active:scale-90 duration-150 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="sports_esports">sports_esports</span>
+<span class="font-label-caps text-label-caps">Games</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-highest transition-all active:scale-90 duration-150 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="apps">apps</span>
+<span class="font-label-caps text-label-caps">Apps</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-90 duration-150 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="search" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="font-label-caps text-label-caps">Search</span>
+</div>
+</nav>
+<script>
+        // Micro-interactions for Search screen
+        document.addEventListener('DOMContentLoaded', () => {
+            const clearBtn = document.getElementById('clear-search');
+            const searchInput = document.querySelector('input[type="text"]');
+            
+            clearBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                searchInput.focus();
+                clearBtn.style.opacity = '0';
+                setTimeout(() => clearBtn.style.display = 'none', 150);
+            });
+
+            searchInput.addEventListener('input', (e) => {
+                if (e.target.value.length > 0) {
+                    clearBtn.style.display = 'block';
+                    clearBtn.style.opacity = '1';
+                } else {
+                    clearBtn.style.opacity = '0';
+                    setTimeout(() => clearBtn.style.display = 'none', 150);
+                }
+            });
+
+            // "Install" button loading state simulation
+            const installButtons = document.querySelectorAll('button');
+            installButtons.forEach(btn => {
+                if (btn.innerText === 'INSTALL') {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        if (btn.dataset.loading === 'true') return;
+                        
+                        btn.dataset.loading = 'true';
+                        btn.classList.remove('bg-primary-container');
+                        btn.classList.add('bg-surface-container-highest', 'text-on-surface-variant');
+                        
+                        let progress = 0;
+                        btn.style.position = 'relative';
+                        btn.style.overflow = 'hidden';
+                        
+                        const progressOverlay = document.createElement('div');
+                        progressOverlay.className = 'absolute left-0 top-0 h-full bg-primary opacity-20 transition-all duration-300';
+                        progressOverlay.style.width = '0%';
+                        btn.appendChild(progressOverlay);
+
+                        const interval = setInterval(() => {
+                            progress += 10;
+                            progressOverlay.style.width = `${progress}%`;
+                            btn.innerText = `${progress}%`;
+                            
+                            if (progress >= 100) {
+                                clearInterval(interval);
+                                btn.innerText = 'OPEN';
+                                btn.classList.remove('bg-surface-container-highest', 'text-on-surface-variant');
+                                btn.classList.add('bg-tertiary-fixed', 'text-on-tertiary-fixed');
+                                btn.dataset.loading = 'false';
+                            }
+                        }, 250);
+                    });
+                }
+            });
+        });
+    </script>
+</body></html>

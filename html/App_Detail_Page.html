@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PixelPro - Professional Photo Editor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-low": "#f2f4f6",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed": "#d3e4fe",
+                      "surface-dim": "#d8dadc",
+                      "secondary-container": "#dae2fd",
+                      "secondary-fixed": "#dae2fd",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-container": "#eeefff",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "on-secondary-container": "#5c647a",
+                      "outline-variant": "#c3c6d7",
+                      "inverse-surface": "#2d3133",
+                      "outline": "#737686",
+                      "primary-fixed": "#dbe1ff",
+                      "surface-container": "#eceef0",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed-dim": "#b7c8e1",
+                      "background": "#f7f9fb",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "error": "#ba1a1a",
+                      "surface": "#f7f9fb",
+                      "inverse-primary": "#b4c5ff",
+                      "tertiary-container": "#5e6e85",
+                      "on-tertiary-fixed-variant": "#38485d",
+                      "surface-tint": "#0053db",
+                      "on-surface-variant": "#434655",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "on-tertiary-fixed": "#0b1c30",
+                      "primary-container": "#2563eb",
+                      "on-primary-fixed": "#00174b",
+                      "on-tertiary-container": "#e9f0ff",
+                      "surface-bright": "#f7f9fb",
+                      "on-secondary": "#ffffff",
+                      "surface-container-high": "#e6e8ea",
+                      "tertiary": "#46566c",
+                      "inverse-on-surface": "#eff1f3",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed": "#131b2e",
+                      "secondary": "#565e74",
+                      "on-error-container": "#93000a",
+                      "primary": "#004ac6",
+                      "surface-variant": "#e0e3e5",
+                      "on-surface": "#191c1e",
+                      "on-background": "#191c1e",
+                      "surface-container-highest": "#e0e3e5"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "8px",
+                      "margin-mobile": "20px",
+                      "xs": "4px",
+                      "lg": "24px",
+                      "xl": "32px",
+                      "md": "16px",
+                      "gutter": "16px",
+                      "base": "4px"
+              },
+              "fontFamily": {
+                      "body-md": ["Hanken Grotesk"],
+                      "body-sm": ["Hanken Grotesk"],
+                      "display-lg": ["Hanken Grotesk"],
+                      "title-sm": ["Hanken Grotesk"],
+                      "display-lg-mobile": ["Hanken Grotesk"],
+                      "headline-md": ["Hanken Grotesk"],
+                      "label-caps": ["Hanken Grotesk"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "display-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Hanken Grotesk', sans-serif; -webkit-font-smoothing: antialiased; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .screenshot-mask { mask-image: linear-gradient(to right, black 85%, transparent 100%); }
+        .install-shimmer {
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 shadow-sm bg-surface dark:bg-surface-dim flex justify-between items-center px-margin-mobile py-sm h-16">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform text-on-surface-variant">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<span class="text-headline-md font-headline-md text-primary dark:text-primary-fixed">Acestore</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed active:scale-95 transition-transform">search</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6FwgS_gDTYVLflLMKHUG7TBm6XZ2742SJEnH6si2rJJehC5zyK-RwR9KbT9hieJSGaOnmLFUNacVNcw3lllCPLEJUL6kauQH-vtaUlki53bXxnkUhnpZnfxVU3Qc5BBDfaophEoFX3Nuanr6-XNcKYXPlQBeXc9JA8Qe8FE-At10kP1CGGkVM-zfvMdMIHaD6A-rx4_UN7ySfIHIlcsfRq1PU6QNPzfnfmpMki2HKRBTHokh7tCsWfvctEiAYmPYFTjCCz75b9RB3"/>
+</div>
+</div>
+</header>
+<main class="pt-20 px-margin-mobile">
+<!-- App Header Section -->
+<section class="flex gap-md py-lg">
+<div class="shrink-0">
+<img class="w-24 h-24 md:w-32 md:h-32 rounded-[22%] shadow-md border border-outline-variant object-cover" data-alt="A sleek, modern app icon for a professional photo editor named PixelPro. The icon features a stylized aperture lens with vibrant gradient colors of deep blue and electric purple. The lighting is crisp and clear, reflecting a high-end corporate modern aesthetic suitable for a premium tool. The background is a soft, neutral grey, making the colorful icon pop with clarity and professional appeal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-l2GrK1epAam6uVUzTu9eZzhdAOtQV1BLP8caxFF33nVvcLQJ0-xhynj1VPhUkYHMSaLgq8uRoVUG4drp2PKEQi_HXbg6lT0caU80WfoXJYF_ECW3FzvEjKZTC1IDuESFuV1LKwzPfjPmR5OVrOVa0eLw_PMHNDrVL9nbxd6XnqwgduueVB9qlGMiUndOjrdoHt_zJYGN4NJD35fRuXj1_ISzORNg3dP5RBxN5fdxJZLC2MIX7XWBeIjq5Ou5tDzM7ShdbyD9YMjA"/>
+</div>
+<div class="flex flex-col justify-center flex-1 min-w-0">
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface truncate">PixelPro</h1>
+<p class="font-body-md text-body-md text-primary font-semibold">Lumina Creative Labs</p>
+<div class="mt-xs">
+<span class="font-label-caps text-label-caps bg-surface-container-high px-2 py-0.5 rounded text-on-surface-variant">Editors' Choice</span>
+</div>
+</div>
+</section>
+<!-- Stats Bar -->
+<section class="grid grid-cols-3 divide-x divide-outline-variant py-md mb-lg">
+<div class="flex flex-col items-center">
+<div class="flex items-center gap-1">
+<span class="font-title-sm text-title-sm text-on-surface">4.8</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">124K REVIEWS</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-on-surface">download</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">42 MB</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-6 h-6 rounded flex items-center justify-center border-2 border-on-surface text-[10px] font-bold">3+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">RATED FOR 3+</span>
+</div>
+</section>
+<!-- CTA Action -->
+<section class="mb-xl">
+<button class="w-full h-12 bg-primary-container text-on-primary-container rounded-full font-title-sm text-title-sm flex items-center justify-center gap-2 active:scale-95 transition-all shadow-md relative overflow-hidden" id="installBtn">
+<span class="relative z-10">Install</span>
+</button>
+</section>
+<!-- Screenshot Gallery -->
+<section class="mb-xl -mx-margin-mobile overflow-hidden">
+<div class="flex overflow-x-auto no-scrollbar gap-md px-margin-mobile snap-x snap-mandatory">
+<div class="shrink-0 w-64 aspect-[9/16] rounded-xl overflow-hidden snap-center">
+<img class="w-full h-full object-cover" data-alt="A high-resolution mobile app screenshot showing a professional photo editing interface. The screen displays a breathtaking landscape photo of a sunset over mountains, with advanced slider controls for exposure, contrast, and saturation overlaid at the bottom. The UI is clean and minimalist, using a dark mode theme with light blue accents. Soft studio lighting highlights the precision and premium feel of the editing software." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLZw8iSHF9VaEQgWEFbIIwd0b1GNrT9xQ5E8RtlBj55U5VhU1REGIV5kxsQLeWnajN4ATPyLBdefkfnq9pC_RAHvOjtjl0YrCBqgc-3f7av8MsXG2-IOvveb2uyYk1NyxDmK5bVGRlslF4ENRGk2j8rgOui1dEK7B5c0ddDDbjsE5TuoyFUZDK2z30lsUWLrgBlSpk5e8GkrBzvLR11MVxrzYz5xi5PWbEGVn03W5TkgUCdXhwN8f4t0XsRML5h-ve112vTD2kUnhC"/>
+</div>
+<div class="shrink-0 w-64 aspect-[9/16] rounded-xl overflow-hidden snap-center">
+<img class="w-full h-full object-cover" data-alt="A vibrant mobile UI design showcasing a variety of artistic filters in a horizontal scroll bar. Above the filters, a portrait of a woman is being edited, showing a before-and-after split effect with a subtle grain texture and warm film aesthetics. The background of the UI is a refined charcoal grey, focusing all attention on the creative results. The overall mood is sophisticated and user-friendly." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABzuLrTRmsns7URp6G3yXw04ZFnfI3M8ZSMcg5KKtxeAck4Ef96lH339MxsmVGuL8suGE7127AlDxTy4ZHbHBAFTnFX_pWB2Dd-2LKjAfqDbK-Dm-oDxZaaTSY9VIR6t3PTLwoFLJ5ZMVGuu586VZvSMlOSK6KgPN46rHH8O9zIQaXNcgZt4PDT1ogwpStIBmv68mJCYUxN6-Tw3D3ssz55GNMJQDKcrm9m9xvnqruuSqFNKecVR-EbMipcEPBfyPQ48QwGu9kyjGF"/>
+</div>
+<div class="shrink-0 w-64 aspect-[9/16] rounded-xl overflow-hidden snap-center">
+<img class="w-full h-full object-cover" data-alt="A smartphone screen displaying an advanced masking tool within the PixelPro app. A red overlay indicates the selected area of a street photography shot, highlighting a vintage car. The sidebar contains layered adjustment icons like brushes and erasers. The lighting is professional and the visual style is technical yet accessible, utilizing the brand's signature blue and white color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTcdjpu4LpJ_BolDdxw2O1dN085jh7pzxPoMIKtvd0veQ_qG9ZXk_U3nK-3kysqaejPN9ysqbqfcJyWZND1a_yjZTzINoHnC1hW9HrfNPuvY9njEqurpePHEx6GgJ_nOrFTPHvsF-TQoJmdPNij1yV3hCtf_CzISifju5DY20K9P1RMMEQxH9TAhNrbybVT4mZmyxR5n_Zrrz2Zz0hsDk6ayN1mYe9a-SOECii_YIdgMyKFlDji4PgK2h_UlykpjTY0F5LMg_JakL6"/>
+</div>
+</div>
+</section>
+<!-- About this app -->
+<section class="mb-xl">
+<div class="flex justify-between items-center mb-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface">About this app</h2>
+<button class="material-symbols-outlined text-primary">arrow_forward</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-3">
+                Unlock your creativity with PixelPro, the all-in-one professional photo editor. From AI-powered enhancements to precision masking tools, get everything you need to transform your photos into masterpieces.
+            </p>
+<div class="flex flex-wrap gap-sm mt-md">
+<span class="px-3 py-1 bg-surface-container rounded-full font-label-caps text-label-caps text-on-surface-variant">Photography</span>
+<span class="px-3 py-1 bg-surface-container rounded-full font-label-caps text-label-caps text-on-surface-variant">Design</span>
+<span class="px-3 py-1 bg-surface-container rounded-full font-label-caps text-label-caps text-on-surface-variant">Creative</span>
+</div>
+</section>
+<!-- Ratings & Reviews -->
+<section class="mb-xl">
+<div class="flex justify-between items-center mb-md">
+<h2 class="font-headline-md text-headline-md text-on-surface">Ratings &amp; reviews</h2>
+<button class="material-symbols-outlined text-primary">arrow_forward</button>
+</div>
+<div class="flex items-start gap-lg mb-lg">
+<div class="flex flex-col items-center">
+<span class="text-[48px] font-bold text-on-surface leading-tight">4.8</span>
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+</div>
+<div class="flex-1 space-y-1.5">
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold w-2">5</span>
+<div class="h-2 flex-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[85%] rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold w-2">4</span>
+<div class="h-2 flex-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[10%] rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold w-2">3</span>
+<div class="h-2 flex-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[3%] rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold w-2">2</span>
+<div class="h-2 flex-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[1%] rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold w-2">1</span>
+<div class="h-2 flex-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[1%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Single Review Bubble -->
+<div class="bg-surface-container-low p-md rounded-xl space-y-sm">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-md">
+<img alt="Reviewer" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx0Lk7_ukW2MasYu7gHRpUQJzz0TaaPsB9lQL3vX2PC6pIgN4HLaw1s8m7xoWiA7ogC-DYml_CZznHors2juQISgm0LaTqrVzIhN--Zu5sHfZwXG7p4u28AdcxB2QrkLM1V4Wsv34WY7k7xDKbKPZjX691UtysTAVXl34SjnXLkWReu84rt17N9HU-ZZtVh3LJkV0P33OLLGSD9ayZnyE5tetDZqoIY7Yi1bTcSY_Ygs_0HVNtCZpwMcgJNUPsAyAZRcpBDglVh2jh"/>
+<span class="font-title-sm text-title-sm text-on-surface">Elena Rodriguez</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-xs text-on-surface-variant">August 12, 2023</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Absolutely the best editing app on the store. The RAW support and AI masking are game changers for my workflow. Definitely worth the pro subscription!
+                </p>
+<div class="flex gap-md pt-sm">
+<span class="text-xs text-on-surface-variant">Was this helpful?</span>
+<div class="flex gap-md">
+<button class="text-xs font-bold text-primary">Yes</button>
+<button class="text-xs font-bold text-primary">No</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface dark:bg-surface-dim border-t border-outline-variant dark:border-outline shadow-lg flex justify-around items-center h-20 px-2 pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-all active:scale-90 duration-150 px-4 py-1" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">apps</span>
+<span class="font-label-caps text-label-caps mt-1">Apps</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-all active:scale-90 duration-150 px-4 py-1" href="#">
+<span class="material-symbols-outlined">sports_esports</span>
+<span class="font-label-caps text-label-caps mt-1">Games</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-all active:scale-90 duration-150 px-4 py-1" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-caps text-label-caps mt-1">Search</span>
+</a>
+</nav>
+<script>
+        const installBtn = document.getElementById('installBtn');
+        let isInstalling = false;
+
+        installBtn.addEventListener('click', () => {
+            if (isInstalling) return;
+            
+            isInstalling = true;
+            installBtn.innerHTML = `
+                <div class="absolute inset-0 bg-surface-container-highest opacity-20"></div>
+                <div id="progress" class="absolute inset-y-0 left-0 bg-primary-container transition-all duration-300" style="width: 0%"></div>
+                <span class="relative z-10">0%</span>
+            `;
+            
+            let progress = 0;
+            const progressEl = installBtn.querySelector('#progress');
+            const labelEl = installBtn.querySelector('span');
+            
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    installBtn.innerHTML = '<span class="relative z-10">Open</span>';
+                    installBtn.classList.remove('bg-primary-container', 'text-on-primary-container');
+                    installBtn.classList.add('bg-on-surface', 'text-surface');
+                }
+                progressEl.style.width = progress + '%';
+                labelEl.textContent = Math.floor(progress) + '%';
+            }, 300);
+        });
+
+        // Simple scroll parallax or reveal could be added here
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body></html>
